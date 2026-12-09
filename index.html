@@ -6,14 +6,14 @@
 <title>BohnenWerk GmbH · Kaffee-Abos für Büros</title>
 <style>
   :root {
-    --ink: #1C2B22;        /* Tiefes Waldgrün für Überschriften und Kontraste */
-    --ink2: #384A3F;       /* Dunkles Tannengrün für Fließtext */
-    --brand: #264E36;      /* Sattes Grün (Logo & Primärakzent) */
-    --accent: #7A1C32;     /* Bordeauxrot (Badge & Highlights) */
-    --sage: #8FA998;       /* Salbeiton */
-    --line: #CBD6CE;       /* Zartes Salbei-Grau für Rahmen */
-    --wash: #EFF4F0;       /* Heller Salbeiton als Kartenhintergrund */
-    --bg: #FAFBF9;         /* Sehr heller, warmer Salbei-Hauch als Seitenhintergrund */
+    --ink: #7A1C32;        /* Bordeauxrot für Überschriften */
+    --ink2: #7A1C32;       /* Bordeauxrot für Fließtext */
+    --brand: #3F5736;      /* Dunkles Moosgrün (Logo & Primärakzent) */
+    --accent: #7A1C32;     /* Bordeauxrot (Badge, Buttons & Highlights) */
+    --sage: #7FA06D;       /* Moosgrün für Akzentlinien */
+    --line: #7FA06D;       /* Moosgrün für Rahmen */
+    --wash: #A9C49B;       /* Moosgrün als Kartenhintergrund */
+    --bg: #E3EEDD;         /* Salbeigrün als Seitenhintergrund */
   }
   * {
     box-sizing: border-box;
@@ -24,6 +24,7 @@
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink2);
+    font-weight: 600;
     line-height: 1.6;
   }
   .w {
@@ -54,8 +55,8 @@
     margin-left: auto;
     font-size: 12px;
     font-weight: 700;
-    color: var(--accent);
-    background: rgba(122, 28, 50, 0.06);
+    color: #fff;
+    background: var(--accent);
     border: 1.5px solid var(--accent);
     border-radius: 999px;
     padding: 3px 10px;
@@ -69,22 +70,25 @@
     border-radius: 10px;
     font-size: 13.5px;
     color: var(--ink);
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .promise strong {
-    color: var(--accent);
+    color: var(--ink);
   }
   h1 {
     font-size: clamp(2rem, 6vw, 3.2rem);
     line-height: 1.05;
     color: var(--ink);
+    font-weight: 800;
     margin: 34px 0 14px;
     letter-spacing: -.02em;
   }
   .lead {
     font-size: 1.1rem;
+    font-weight: 600;
     max-width: 60ch;
   }
   .k {
@@ -95,24 +99,50 @@
   }
   .kk {
     border: 1px solid var(--line);
-    border-top: 3px solid var(--sage);
+    border-top: 3px solid var(--brand);
     border-radius: 16px;
     padding: 18px;
     background: var(--wash);
+    font-weight: 600;
   }
   .kk .i {
     font-size: 26px;
   }
   .kk b {
     display: block;
-    color: var(--accent);
+    color: var(--ink);
     margin: 6px 0 2px;
+  }
+  .kk-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .kk-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(122, 28, 50, 0.18);
+  }
+  .kk-link .kk {
+    cursor: pointer;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 999px;
+    border: none;
   }
   footer {
     border-top: 1px solid var(--line);
     padding-top: 14px;
     font-size: 13px;
-    color: #5C6E63;
+    color: var(--ink2);
+    font-weight: 600;
   }
   @media (max-width: 640px) {
     .k {
@@ -142,10 +172,13 @@
         <div class="i">🚚</div>
         <b>Lieferung</b>Jeden Monat frisch geröstet an eure Adresse.
       </div>
-      <div class="kk">
-        <div class="i">📊</div>
-        <b>Vertrieb</b>Ab der nächsten Anleitung zeigt die Seite dashboard.html die offenen Leads.
-      </div>
+      <a class="kk-link" href="dashboard.html">
+        <div class="kk">
+          <div class="i">📊</div>
+          <b>Vertrieb</b>Aktuelle offene Leads und Angebote im Blick.
+          <span class="btn">Dashboard öffnen →</span>
+        </div>
+      </a>
     </div>
     <footer>Erfundene Firma für den Kurs Prozessautomatisierung und KI-Integration (PKI) · Franklin Institut</footer>
   </div>
