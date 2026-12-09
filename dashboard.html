@@ -6,13 +6,14 @@
 <title>Vertriebs-Dashboard – BohnenWerk GmbH</title>
 <style>
   :root {
-    --color-bg: #ffffff;
-    --color-text: #1a1a1a;
-    --color-text-muted: #6b7280;
-    --color-border: #e5e7eb;
-    --color-accent: #2563eb;
-    --color-accent-bg: #eff6ff;
-    --color-bar-bg: #f1f5f9;
+    --color-bg: #E3EEDD;        /* Salbeigrün als Seitenhintergrund */
+    --color-text: #7A1C32;      /* Bordeauxrot für Text */
+    --color-text-muted: #8C3A4D; /* etwas helleres Bordeauxrot für Nebentext */
+    --color-border: #7FA06D;    /* Moosgrün für Rahmen */
+    --color-accent: #7A1C32;    /* Bordeauxrot für Akzente/Balken */
+    --color-accent-bg: #A9C49B; /* Moosgrün als Akzent-/Kartenhintergrund */
+    --color-bar-bg: #CFE0C6;    /* helles Moosgrün als Balken-Hintergrund */
+    --color-tile-bg: #A9C49B;   /* Moosgrün für Kachel-Hintergrund */
     --radius: 12px;
   }
 
@@ -23,6 +24,7 @@
     padding: 16px;
     background: var(--color-bg);
     color: var(--color-text);
+    font-weight: 600;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
   }
@@ -35,7 +37,8 @@
   h1 {
     font-size: 1.3rem;
     margin: 0 0 4px;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--color-text);
   }
 
   .subtitle {
@@ -48,12 +51,12 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--color-accent-bg);
-    color: var(--color-accent);
+    background: var(--color-accent);
+    color: #fff;
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 20px;
   }
 
@@ -72,15 +75,16 @@
 
   .tile {
     border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
     border-radius: var(--radius);
     padding: 16px 14px;
-    background: #fff;
+    background: var(--color-tile-bg);
   }
 
   .tile-label {
     font-size: 0.75rem;
-    color: var(--color-text-muted);
-    font-weight: 600;
+    color: var(--color-text);
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     margin-bottom: 6px;
@@ -88,14 +92,15 @@
 
   .tile-value {
     font-size: 1.6rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--color-text);
     line-height: 1.1;
   }
 
   .section-title {
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--color-text);
     margin: 0 0 12px;
   }
 
@@ -109,6 +114,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 12px 14px;
+    background: var(--color-tile-bg);
   }
 
   .status-row-top {
@@ -120,13 +126,15 @@
   }
 
   .status-name {
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--color-text);
     font-size: 0.95rem;
   }
 
   .status-metrics {
     font-size: 0.85rem;
-    color: var(--color-text-muted);
+    font-weight: 600;
+    color: var(--color-text);
     white-space: nowrap;
   }
 
